@@ -1,0 +1,114 @@
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h2 {
+  color: #303b80;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.archive-info {
+  background: #eef0ff;
+  color: #303b80;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #c7cdef;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: 1fr 160px 100px;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #64748b;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.task:hover {
+  background: #f8fafc;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #64748b;
+  text-decoration: line-through;
+  overflow-wrap: anywhere;
+}
+
+.deadline {
+  text-align: center;
+}
+
+.deadline span {
+  display: inline-block;
+  background: #ffdfa3;
+  color: #593900;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: line-through;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-delete {
+  background: #dc2626;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.btn-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.empty {
+  padding: 30px;
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 650px) {
+  .task {
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .btn-delete {
+    padding: 8px 12px;
+  }
+}

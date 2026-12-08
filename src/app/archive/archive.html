@@ -1,0 +1,48 @@
+<div class="container">
+
+  <h2>Archived Tasks</h2>
+
+  <div class="archive-info">
+    Archived tasks: {{ tasks.length }}
+  </div>
+
+  <div class="tasks">
+
+    @for (task of tasks; track task.id) {
+
+      <div class="task">
+
+        <div class="title">
+          {{ task.title }}
+        </div>
+
+        <div class="deadline">
+          @if (task.deadline) {
+            <span>{{ task.deadline }}</span>
+          }
+        </div>
+
+        <div class="actions">
+          <button
+            type="button"
+            class="btn-delete"
+            (click)="delete(task)"
+            [disabled]="isDeleting"
+          >
+            Delete
+          </button>
+        </div>
+
+      </div>
+
+    } @empty {
+
+      <div class="empty">
+        No archived tasks.
+      </div>
+
+    }
+
+  </div>
+
+</div>

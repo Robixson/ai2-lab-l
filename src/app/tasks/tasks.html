@@ -1,0 +1,95 @@
+<div class="container">
+
+  <h2>Active Tasks</h2>
+
+  <form class="new-task" (ngSubmit)="addTask()">
+
+    <div class="form-group">
+      <label for="title">Title</label>
+
+      <input
+        type="text"
+        id="title"
+        name="title"
+        [(ngModel)]="newTask.title"
+        placeholder="Enter task title..."
+        [disabled]="isProcessing || isArchiving"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="deadline">Deadline</label>
+
+      <input
+        type="date"
+        id="deadline"
+        name="deadline"
+        [(ngModel)]="newTask.deadline"
+        [disabled]="isProcessing || isArchiving"
+      />
+    </div>
+
+    <div class="form-group">
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="isProcessing || isArchiving || !newTask.title?.trim()"
+      >
+        {{ isProcessing ? 'Processing...' : 'Add Task' }}
+      </button>
+    </div>
+
+  </form>
+
+  <div class="tasks">
+
+    @for (task of tasks; track task.id) {
+
+      <div class="task" [class.completed]="task.completed">
+
+        <div class="title">
+          {{ task.title }}
+        </div>
+
+        <div class="deadline">
+          @if (task.deadline) {
+            <span>{{ task.deadline }}</span>
+          }
+        </div>
+
+        <div class="actions">
+          <input
+            type="checkbox"
+            [(ngModel)]="task.completed"
+            (change)="handleChange(task)"
+            [disabled]="isArchiving"
+          />
+        </div>
+
+      </div>
+
+    } @empty {
+
+      <div class="empty">
+        No active tasks.
+      </div>
+
+    }
+
+  </div>
+
+  <div class="archive-actions">
+
+    <button
+      type="button"
+      class="btn-archive"
+      (click)="archiveCompleted()"
+      [disabled]="!hasCompletedTasks() || isArchiving || isProcessing"
+    >
+      {{ isArchiving ? 'Archiving...' : 'Archive Completed' }}
+    </button>
+
+  </div>
+
+</div>
